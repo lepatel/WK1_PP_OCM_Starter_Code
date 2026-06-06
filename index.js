@@ -19,13 +19,28 @@ const courses = [
     category: "business",
     price: 35,
     image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
-  },    
+  },
+  {
+    id: 4,
+    title: "React Development Essentials",
+    category: "programming",
+    price: 32,
+    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6"
+  },
+  {
+    id: 5,
+    title: "Visual Design Principles",
+    category: "design",
+    price: 27,
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+  },  
 ];
 
 let displayedCourses = [];
 
 const courseListEl = document.getElementById("courseList");
 const filterEl = document.getElementById("categoryFilter");
+const themeToggleEl = document.getElementById("themeToggle");
 
 function createCourseCard(course) {
   const card = document.createElement("div");
@@ -50,6 +65,7 @@ function loadCourses() {
 loadCourses();
 
 function renderCourses(list) {
+  courseListEl.innerHTML = "";
   list.forEach(course => {
     const card = createCourseCard(course);
     courseListEl.appendChild(card);
@@ -57,5 +73,20 @@ function renderCourses(list) {
 }
 
 //Implement filtering logic here
+// Event listener to filter courses based on selected category
+// Theme toggle logic
+filterEl.addEventListener("change", (e) => {
+  const selectedCategory = e.target.value;
+  if (selectedCategory === "all") {
+    renderCourses(courses);
+  } else {
+    const filteredCourses = courses.filter(course => course.category === selectedCategory);
+    renderCourses(filteredCourses);
+  }
+});
 
-loadCourses(); 
+themeToggleEl.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDarkMode = document.body.classList.contains("dark-mode");
+  themeToggleEl.textContent = isDarkMode ? "Light Mode" : "Dark Mode";
+});

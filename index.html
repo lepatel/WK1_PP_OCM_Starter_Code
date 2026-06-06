@@ -8,7 +8,7 @@
 </head>
 <body>
   <header class="header">
-    <h1>📚 LearnHub</h1>
+    <h1 class="brand">📚 LearnHub</h1>
     <div class="controls">
       <select id="categoryFilter">
         <option value="all">All Categories</option>
@@ -17,13 +17,38 @@
         <option value="business">Business</option>
       </select>
 
-      <!--  Add theme toggle here -->
+      <button id="themeToggle" type="button">Dark Mode</button>
     </div>
   </header>
 
-  <main>
-    <section id="courseList" class="course-grid"></section>
-  </main>
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Sidebar">
+      <h2>Explore</h2>
+      <p>Browse curated courses and switch categories to find your next skill.</p>
+
+      <div class="sidebar-card">
+        <h3>Quick Links</h3>
+        <ul>
+          <li>Trending Courses</li>
+          <li>New Releases</li>
+          <li>Top Rated</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Learning Tip</h3>
+        <p>Try 30 minutes a day and one small project every week for steady progress.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="courseList" class="course-grid"></section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>LearnHub 2026. Keep learning, one course at a time.</p>
+  </footer>
 
   <script src="index.js"></script>
 </body>
